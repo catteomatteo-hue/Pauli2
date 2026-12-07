@@ -1,0 +1,10 @@
+{
+	"id": "pauli",
+	"name": "Pauli",
+	"version": "3.0.0",
+	"minAppVersion": "1.13.0",
+	"description": "Pauli: multi-level handwriting, Markdown, LaTeX, and PDF annotation notebooks for Obsidian on desktop and iPad.",
+	"author": "Joost",
+	"fundingUrl": "https://github.com/sponsors/Joost-8",
+	"isDesktopOnly": false
+}

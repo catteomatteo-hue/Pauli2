@@ -1,0 +1,100 @@
+name: Bug report
+description: Something does not work as it should.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is it one of these?** Most reports are answered already:
+
+        - **Obsidian's sidebars, ribbon or menus are gone**: that is FineNotes' *Simple look*. Turn it off with the command palette (Ctrl/Cmd+P) › "Simple look", or in Settings › FineNotes › General.
+        - **Your finger draws, or does nothing**: see *Stylus only mode* and *Draw with finger* in the [guide](https://github.com/Joost-8/FineNotes/blob/main/guide/README.md).
+        - **Strokes go missing on an iPad**: turn off iPadOS *Scribble* (Settings › Apple Pencil).
+
+        Search the [guide](https://github.com/Joost-8/FineNotes/blob/main/guide/README.md) for anything else, or run **FineNotes: Report a bug** in the app: it searches the tips and the guide first, then opens this form with your versions filled in.
+
+        Thanks for taking the time. The more exactly you describe what happened, the faster it can be fixed.
+        For a security problem, do not open an issue: use **Security → Report a vulnerability** instead.
+        Questions and ideas are welcome in [Discussions](https://github.com/Joost-8/FineNotes/discussions).
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - Writing, erasing or how the ink looks
+        - Shapes snapping (or not)
+        - Scrolling, zooming or the page jumping
+        - "Handwriting recognition: Grape (handwriting recognizer model), search, links"
+        - PDFs or pictures
+        - Text boxes or the keyboard
+        - Saving, sync or a notebook that will not open
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "I wrote a word with the Pencil, lifted it, and the stroke disappeared. I expected it to stay."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a notebook with ruled paper
+        2. Zoom in to 200%
+        3. Write quickly…
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - iPad with Apple Pencil
+        - iPad with another stylus
+        - iPad without a stylus
+        - iPhone
+        - Android tablet or phone
+        - Desktop (Windows)
+        - Desktop (macOS)
+        - Desktop (Linux)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: FineNotes version (Settings → Community plugins), Obsidian version (Settings → About), and your iPadOS/OS version.
+      placeholder: "FineNotes 2.0.0, Obsidian 1.13.8, iPadOS 26.1"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### What helps most
+
+        Run these from Obsidian's command palette (Ctrl/Cmd+P on a computer; on an iPad, swipe down on a note or use the command button). Pick what fits your problem:
+
+        - **Writing, erasing, scrolling or zooming feels wrong** → run **FineNotes: Show or hide the input debug overlay**, then make a **screen recording** while it happens. The overlay shows what FineNotes received from the pen and fingers. Turn it off again with the same command.
+        - **A shape did not snap, or the ink looks wobbly or broken** → draw the problem a few times, then run **FineNotes: Copy shape diagnostics** and paste the result in the *Diagnostics* box below. It copies your recent strokes (their points, timing and how they were recognised) and also saves them as a note called *FineNotes shape diagnostics*; nothing else from your notes.
+        - **Handwriting is read wrongly** → run **FineNotes: Show this page read on this device** and add a screenshot of what it shows next to the page.
+        - **A notebook looks wrong, lost something or will not open** → attach the notebook file itself (`Name.notebook.md` in your vault). Only do this if you are fine with sharing what is in it; a small test notebook that shows the problem works just as well. If GitHub refuses the file, put it in a `.zip` first.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Paste the output of **Copy shape diagnostics** here, if you ran it.
+      render: json
+  - type: textarea
+    id: files
+    attributes:
+      label: Recording, screenshots and files
+      description: Drag files into this box (screen recordings, screenshots, a notebook file or a `.zip`), or click below it to pick them.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Other plugins that might interfere, your sync setup, whether it happens every time.

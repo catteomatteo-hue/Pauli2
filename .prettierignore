@@ -1,0 +1,25 @@
+node_modules/
+main.js
+main.js.map
+coverage/
+package-lock.json
+versions.json
+manifest.json
+SPECIFICATION.md
+.claude/
+
+# The UI gallery: private tooling, gitignored here, never seen by CI.
+scripts/ui-gallery/
+
+# Generated golden fixtures (research/handwriting-rig/export_port_fixtures.py).
+tests/recognition/fixtures/hwr-golden.json
+# (research/handwriting-rig/export_curve_fixtures.py)
+tests/recognition/fixtures/hwr-curves-golden.json
+
+# Promo videos and their working files (gitignored; not the plugin).
+content creation/
+marketing/
+
+# The speech runtime build (generated).
+scripts/whisper-runtime/.build/
+scripts/whisper-runtime/out/
